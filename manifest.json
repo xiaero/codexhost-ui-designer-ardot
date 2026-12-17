@@ -1,0 +1,84 @@
+{
+  "manifestVersion": 2,
+  "id": "ui-designer-ardot",
+  "name": {
+    "en": "UI Designer + Ardot (All AI)",
+    "zh-CN": "UI 设计师 · Ardot（全 AI 同步）"
+  },
+  "version": "1.0.0",
+  "description": {
+    "en": "Shared UI Designer skill, multi-AI Ardot MCP sync, auto-logged-in right-sidebar Ardot canvas, and 1-click Generate App / Export / Silent-Auth toolbar.",
+    "zh-CN": "全 AI 共享 UI 设计师技能、多引擎 Ardot MCP 同步、右侧边栏免登 Ardot 画布，以及一键「生成应用」/ 导出 / 免登编辑工具栏。"
+  },
+  "details": {
+    "en": "Import and use immediately across Codex, Antigravity (agy), Gemini CLI, Claude Code, Cursor, and OpenCode. Deploys the shared UI Designer skill to ~/.agents/skills/ui-designer/SKILL.md and incrementally syncs the Ardot MCP connector with your local WorkBuddy credential across detected harnesses (always creating timestamped backups first). In CodexHost Web, opens live auto-logged-in Ardot canvases in a pinned right-sidebar tab with a full Ardot action toolbar: Generate App (posts the design-to-app prompt straight to the active chat thread), Refresh, Export PDF/PPTX, Open in Browser with silent auth, Copy Share Link, and canvas selection-to-chat relay.",
+    "zh-CN": "导入启用后即可面向 Codex、Antigravity (agy)、Gemini CLI、Claude Code、Cursor、OpenCode 统一生效。启动时自动部署共享 UI 设计师技能，并以带时间戳备份的增量方式同步多引擎 Ardot MCP 凭证；在 CodexHost Web 右侧边栏常驻免登「Ardot 画布」标签页，完整复刻顶部工具栏：一键「生成应用」（直发当前会话）、刷新画布、下载 PDF/PPTX、浏览器免登打开编辑、复制分享链接，以及画布选图层联动发对话。"
+  },
+  "author": "xiaero",
+  "repository": "https://github.com/xiaero/codexhost-ui-designer-ardot",
+  "icon": "assets/icon.png",
+  "categories": ["tools", "integrations", "workflow"],
+  "settingsSchema": [
+    {
+      "key": "autoSyncOnStartup",
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Auto-sync all AI harnesses on startup",
+        "zh-CN": "启用时自动同步全部 AI"
+      },
+      "description": {
+        "en": "Automatically deploy the shared UI Designer skill and sync Ardot MCP to detected AI harnesses when the plugin activates.",
+        "zh-CN": "插件导入或启动时，自动部署共享技能并把 Ardot MCP 同步到所有已检测的 AI 引擎。"
+      }
+    },
+    {
+      "key": "autoOpenCanvas",
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Auto-open new Ardot links in right sidebar",
+        "zh-CN": "检测到新 Ardot 链接时自动免登打开右侧画布"
+      },
+      "description": {
+        "en": "Automatically open newly generated Ardot canvas links in the auto-logged-in CodexHost right sidebar tab while AI draws.",
+        "zh-CN": "AI 在对话中输出新的 Ardot 画布链接时，自动在右侧边栏免登打开实时画布。"
+      }
+    },
+    {
+      "key": "ardotUrl",
+      "type": "string",
+      "default": "https://ardot.tencent.com/mcp",
+      "placeholder": {
+        "en": "https://ardot.tencent.com/mcp",
+        "zh-CN": "https://ardot.tencent.com/mcp"
+      },
+      "label": {
+        "en": "Ardot MCP endpoint",
+        "zh-CN": "Ardot MCP 端点"
+      },
+      "description": {
+        "en": "Streamable HTTP endpoint synced to all AI harnesses. Leave empty to use https://ardot.tencent.com/mcp.",
+        "zh-CN": "同步到各 AI 引擎的 streamable HTTP 端点，留空默认使用 https://ardot.tencent.com/mcp。"
+      }
+    }
+  ],
+  "page": {
+    "apiVersion": 1,
+    "entry": "page/index.mjs",
+    "style": "page/style.css",
+    "title": {
+      "en": "UI Designer + Ardot",
+      "zh-CN": "UI 设计师 · Ardot"
+    }
+  },
+  "web": {
+    "apiVersion": 1,
+    "entry": "web/index.mjs",
+    "style": "web/style.css"
+  },
+  "backend": {
+    "apiVersion": 1,
+    "entry": "backend/index.mjs"
+  }
+}
